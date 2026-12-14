@@ -1,0 +1,17 @@
+
+import { test, expect } from '@playwright/test';
+
+test('TutorialsPoint Text Box Form', async ({ page }) => {
+
+    await page.goto('https://www.tutorialspoint.com/selenium/practice/text-box.php');
+
+    // Enter Full Name
+    await page.locator('#fullname').fill('Shahid Asmar');
+
+    // Enter Password
+    await page.locator('#password').fill('Test@123');
+
+    // Click Submit
+    await page.getByRole('button', { name: 'Submit' }).click();
+
+});
