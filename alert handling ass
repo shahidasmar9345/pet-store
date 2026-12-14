@@ -1,0 +1,37 @@
+
+import { test, expect } from '@playwright/test';
+
+test.describe('JavaScript Alerts Handling', () => {
+
+    test('Handle Simple, Confirm and Prompt Alerts', async ({ page }) => {
+
+        // Navigate to Alerts page
+        await page.goto('https://www.tutorialspoint.com/selenium/practice/alerts.php');
+
+        // 1. Handle Simple Alert
+        page.once('dialog', async dialog => {
+            console.log('Simple Alert:', dialog.message());
+            await dialog.accept();
+        });
+
+        await page.locator('button').nth(0).click();
+
+        // 2. Handle Confirm Alert
+        page.once('dialog', async dialog => {
+            console.log('Confirm Alert:', dialog.message());
+            await dialog.accept();
+        });
+
+        await page.locator('button').nth(1).click();
+
+        // 3. Handle Prompt Alert
+        page.once('dialog', async dialog => {
+            console.log('Prompt Alert:', dialog.message());
+            await dialog.accept('Shahid Asmar');
+        });
+
+        await page.locator('button').nth(2).click();
+
+    });
+
+});
