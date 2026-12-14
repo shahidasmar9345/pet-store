@@ -1,0 +1,7 @@
+test('Login test @smoke', async ({ page }) => {
+    // Test code
+});
+
+npx playwright test --grep @sanity --list
+
+npx playwright test --grep "@sanity|@smoke"
