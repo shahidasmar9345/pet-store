@@ -1,0 +1,45 @@
+
+import { test, expect } from '@playwright/test';
+
+test.describe('HomePage Test Cases', () => {
+
+    // Before all test cases
+    test.beforeAll(async () => {
+        console.log('Before All: HomePage Test Setup');
+    });
+
+    // Before each test case
+    test.beforeEach(async ({ page }) => {
+        console.log('Before Each: Opening HomePage');
+        await page.goto('https://www.demoblaze.com/');
+    });
+
+    // Test Case 1
+    test('Verify HomePage Title', async ({ page }) => {
+        await expect(page).toHaveTitle('STORE');
+        console.log('HomePage Title Verified');
+    });
+
+    // Test Case 2
+    test('Verify HomePage Logo', async ({ page }) => {
+        await expect(page.locator('#nava')).toBeVisible();
+        console.log('HomePage Logo Verified');
+    });
+
+    // Test Case 3
+    test('Verify Categories', async ({ page }) => {
+        await expect(page.locator('#cat')).toBeVisible();
+        console.log('Categories Verified');
+    });
+
+    // After each test case
+    test.afterEach(async () => {
+        console.log('After Each: Test Completed');
+    });
+
+    // After all test cases
+    test.afterAll(async () => {
+        console.log('After All: HomePage Tests Completed');
+    });
+
+});
